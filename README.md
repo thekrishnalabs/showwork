@@ -1,52 +1,82 @@
-<p align="center"><img src="assets/showwork.svg" width="780" alt="ShowWork — Show your work. Not your pedigree."></p>
+<div align="center">
 
-<p align="center"><strong>Privacy-first work evidence verification for skill-first hiring</strong></p>
-<p align="center">INCURSION 2027 · Rogue Protocol · RP-4 · KrishnaLabs</p>
+<img src="assets/showwork.svg" alt="ShowWork — Show your work. Not your pedigree." width="100%">
 
-> **Status: idea-stage proposal.** This repository documents a planned prototype, not a deployed product or validated fraud detector.
+<br>
 
-## The problem
+**Verifiable work evidence. Privacy by design. Skills before pedigree.**
 
-Résumés and credentials describe skills, but reviewers have limited evidence of how work was produced. Raw activity logs can be intrusive and difficult to review.
+[Architecture](docs/architecture.md) · [Privacy & security](docs/privacy.md) · [Evaluation](docs/demo-plan.md) · [Roadmap](docs/roadmap.md) · [References](docs/references.md)
 
-## Our proposal
+`INCURSION 2027` &nbsp; `ROGUE PROTOCOL · RP-4` &nbsp; `IDEA STAGE`
 
-ShowWork turns consented, selected work-session evidence into a verifiable record. Provenance and consistency checks surface suspicious or uncertain patterns for human review. Employers can verify the signature and see only authorized fields.
+</div>
 
-## Proposed workflow
+---
 
-1. Student selects a session and grants scoped consent.
-2. An adapter imports permitted evidence (Rings integration subject to sponsor documentation).
-3. Deterministic checks and a constrained agent examine inconsistencies.
-4. Uncertain evidence is escalated for human review.
-5. An authorized issuer signs the approved record using Ed25519.
-6. Employers verify the record and receive selectively disclosed information.
+## Make real work count.
 
-A signature verifies integrity and issuer authenticity under a trusted key; it does **not** independently prove authorship, competence or the truth of every underlying claim.
+A résumé tells a reviewer what someone claims to know. ShowWork proposes a way to review evidence of what they have actually worked on, without exposing their entire digital life.
 
-## Explore the design
+ShowWork is a proposed privacy-first agentic workflow for turning selected, consented work-session evidence into a signed skill record.
 
-| Document | What it covers |
-| --- | --- |
-| [Architecture](docs/architecture.md) | Agent, evidence pipeline, trust boundaries and verification |
-| [Privacy and security](docs/privacy.md) | Consent, disclosure, threat model and safeguards |
-| [Demo and evaluation](docs/demo-plan.md) | Synthetic cases and measurable acceptance targets |
-| [Roadmap](docs/roadmap.md) | Implementation milestones and dependencies |
-| [References](docs/references.md) | Research, official problem statement and standards |
+| Evidence-first | Privacy-first | Human oversight |
+| :--- | :--- | :--- |
+| Check provenance and consistency. Surface reasons, not opaque scores. | Keep identity hidden by default. Disclose only authorized fields. | Route ambiguous evidence to a reviewer. No automatic hiring verdict. |
 
-## Proposed stack
+## How ShowWork is designed to work
 
-React + TypeScript, relational storage, bounded agent tools, SHA-256 and Ed25519. Hermes Agent is a candidate orchestration harness subject to integration review.
+```mermaid
+flowchart LR
+ A[Select session] --> B[Check evidence]
+ B --> C[Agent review]
+ C --> D[Policy and human review]
+ D --> E[Sign record]
+ E --> F[Verify and disclose]
+```
 
-## Project status
+1. **Collect** — import selected session evidence with consent, through an adapter whose Rings integration is subject to sponsor documentation.
+2. **Evaluate** — run deterministic checks and bounded agent tools. Escalate uncertain findings to human review.
+3. **Issue** — an authorized signing service creates a tamper-evident record using Ed25519.
+4. **Share** — an employer verifies integrity and sees only the fields authorized for that recipient.
 
-- [x] Idea and design documentation
+> A signature authenticates the issuer and protects the signed record from tampering. It does not independently prove authorship, competence, or the truth of every source claim.
+
+## Documentation
+
+| Explore | Details |
+| :--- | :--- |
+| [System architecture](docs/architecture.md) | Evidence pipeline, agent tools, trust boundaries and signing |
+| [Privacy and security](docs/privacy.md) | Consent, selective disclosure, threats and safeguards |
+| [Demo and evaluation](docs/demo-plan.md) | Synthetic scenarios, acceptance targets and limitations |
+| [Development roadmap](docs/roadmap.md) | Milestones, dependencies and stretch goals |
+| [Research and references](docs/references.md) | Problem statement, studies and cryptographic standard |
+
+## Engineering direction
+
+`React` · `TypeScript` · `Relational storage` · `Bounded agent tools` · `SHA-256` · `Ed25519`
+
+Hermes Agent is a candidate orchestration harness, subject to integration review. The signing service is isolated from agent privileges. Public examples will use synthetic evidence only.
+
+## Development status
+
+- [x] Concept and design documentation
 - [ ] Sponsor interface confirmation
 - [ ] Prototype implementation
 - [ ] Synthetic evaluation and demo
 
-## Team
+**This is an idea-stage repository.** No live service, validated detection accuracy, sponsor integration or production readiness is claimed.
 
-**KrishnaLabs** · Shri Vishwakarma Skill University, Palwal, Haryana, India.
+---
 
-No real student telemetry or secrets belong in this public repository. No software license has been selected.
+<div align="center">
+
+**Built by KrishnaLabs**
+
+Shri Vishwakarma Skill University · Palwal, Haryana, India
+
+*Show your work. Not your pedigree.*
+
+</div>
+
+No software license has been selected. Do not commit real student telemetry or credentials.
